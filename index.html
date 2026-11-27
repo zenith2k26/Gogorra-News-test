@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gogorra News</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Noto+Sans+Oriya:wght@400;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#cc0000;--dark:#0f0f10;--bg:#f2f2f5;--hf:'Oswald'}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:#111;font-family:'Inter','Noto Sans Oriya',system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+a{color:inherit;text-decoration:none}
+.W{max-width:1200px;margin:auto;padding:0 16px}
+.al{background:var(--red);color:#fff;padding:10px 16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-weight:800;font-size:13px;text-transform:uppercase}
+.al .p{background:#fff;color:var(--red);border-radius:99px;padding:5px 14px}
+.al .p:before{content:"● "}.al .sp{flex:1}.al a{margin-left:10px}
+.lv{display:flex;background:#111;color:#fff;overflow:hidden;font-weight:800;font-size:13px;text-transform:uppercase}
+.lv b{background:#fff;color:#111;padding:10px 16px;white-space:nowrap;z-index:1}
+.tk{flex:1;overflow:hidden;display:flex;align-items:center}
+#tkr{display:flex;white-space:pre;animation:mq 50s linear infinite}
+#tkr span{padding-right:50px}#tkr span:before{content:"● ";color:var(--red);margin-right:30px}
+@keyframes mq{to{transform:translateX(-50%)}}
+header{background:#fff;border-bottom:1px solid #e6e6ea}
+.hd{display:flex;align-items:center;gap:10px;padding-top:12px;padding-bottom:12px}
+.hd img{height:54px;max-width:55vw;object-fit:contain}.hd .sp{flex:1}
+.ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.ig{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}.fb{background:#1877f2}
+.cz{background:#111;color:#fff;border:0;border-radius:99px;padding:13px 20px;font-weight:800;cursor:pointer}
+.cats{display:flex;gap:10px;overflow-x:auto;padding-top:4px;padding-bottom:14px;scrollbar-width:none}
+.ct{border:0;background:#efeff2;border-radius:99px;padding:12px 22px;font-weight:800;font-size:14px;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.ct.on{background:var(--red);color:#fff}
+.hero{margin-top:22px;background:var(--dark) center/cover;color:#fff;border-radius:28px;padding:34px 26px;display:flex;flex-direction:column;gap:16px;border:1px solid #222}
+.tg{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-weight:800;font-size:13px;text-transform:uppercase}
+.pl{background:var(--red);color:#fff;border-radius:99px;padding:7px 16px;display:inline-block}.pl.w{background:#fff;color:var(--dark)}
+.hero small{color:#aaa;font-size:14px;text-transform:none}
+.hero h1{font:700 clamp(30px,6vw,56px)/1.08 var(--hf),'Noto Sans Oriya',sans-serif;text-transform:uppercase;max-width:900px}
+.hero p{color:#c9c9cf;line-height:1.6;max-width:680px}
+.bt{display:flex;gap:12px;flex-wrap:wrap}
+.b{border:0;border-radius:99px;padding:16px 28px;font-weight:800;color:#fff;cursor:pointer;display:inline-block;text-align:center;font-size:15px;text-transform:uppercase}
+.b.r{background:var(--red)}.b.i{background:linear-gradient(90deg,#f09433,#dc2743,#bc1888)}.b.f{background:#1877f2}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin:24px auto 30px}
+.card{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.08)}
+.ch{background:var(--red);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:flex-start}
+.ch img{width:40px;height:40px;border-radius:50%;background:#fff}
+.cl{font:700 19px var(--hf),'Noto Sans Oriya',sans-serif;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.ch .pl{background:#fff;color:var(--red);font-size:11px;padding:5px 12px}
+.md{position:relative;aspect-ratio:4/5;background:linear-gradient(#4a0507,#050505);cursor:pointer;overflow:hidden;display:flex;align-items:flex-end}
+.md>img,.md>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.md:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.88))}
+.pc{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
+.pc i{width:72px;height:72px;border-radius:50%;background:var(--red);border:5px solid rgba(255,255,255,.3);display:grid;place-items:center}
+.pc i:after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.md h3{position:relative;z-index:1;color:#fff;padding:18px 20px;font:700 22px/1.2 var(--hf),'Noto Sans Oriya',sans-serif;text-transform:uppercase}
+.cf{padding:14px 20px 20px}
+.r1{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13px;color:#666;font-weight:600}
+.wm{font-weight:800;font-size:17px;color:#111}.wm:after{content:"NEWS";background:var(--red);color:#fff;font-size:11px;padding:2px 6px;margin-left:5px}
+.cf .b.k{background:#111;width:100%}
+.sb{display:flex;gap:10px;margin-top:10px}
+.sb a{flex:1;background:#efeff2;border-radius:99px;padding:14px 6px;text-align:center;font-weight:800;font-size:14px}
+.empty{grid-column:1/-1;text-align:center;color:#777;padding:60px 0}
+.fol{background:var(--dark);border:3px solid var(--red);border-radius:32px;color:#fff;text-align:center;padding:40px 22px;margin:10px auto 36px;max-width:900px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.fol>img{width:150px;height:150px;border-radius:50%}
+.fol .pl{font-size:13px;letter-spacing:1px}
+.fol h2{font-size:clamp(26px,5vw,40px);line-height:1.2;max-width:640px}.rd{color:#ff4b4b}
+.fol p{color:#bbb;line-height:1.6;max-width:600px}.fol .b{width:100%;max-width:560px}
+footer{background:#fff;border-top:1px solid #e6e6ea;text-align:center;padding:30px 16px;color:#777;font-size:14px}
+footer img{height:56px;margin-bottom:10px}footer nav a{font-weight:800;margin:0 14px;color:#555;cursor:pointer}
+footer p{margin-top:14px}
+.m{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:50;padding:14px}.m.on{display:grid}
+.mb{background:#fff;border-radius:18px;width:100%;max-width:480px;max-height:92vh;overflow:auto}
+.mb video,.mb iframe{width:100%;aspect-ratio:9/14;max-height:78vh;display:block;background:#000;border:0}
+.mb .t{padding:12px 16px;font-weight:800}
+.x{position:fixed;top:10px;right:16px;color:#fff;font-size:34px;cursor:pointer;z-index:60;display:none}
+.m.on+.x{display:block}
+.ad{max-width:680px;padding:18px;color:#111}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs .ct{padding:9px 16px;font-size:13px}
+.ad label{display:block;font-size:12px;color:#666;margin:10px 0 3px;font-weight:600}
+.ad input:not([type=checkbox]):not([type=color]),.ad select,.ad textarea{width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:8px;background:#fff}
+.ad input[type=color]{width:60px;height:36px;border:0;padding:0}
+.ad .b{padding:11px 18px;font-size:13px;margin-top:14px}.ad .b.g{background:#e3e3e8;color:#111}
+.ad h4{margin:14px 0 4px;color:var(--red)}
+.rw{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #eee;font-size:13px}.rw span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rw .b{margin:0;padding:6px 11px}
+.hint{font-size:12px;color:#777;margin-top:4px}#st{margin-top:10px;font-size:13px;min-height:18px}
+.ck{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px}
+</style>
+</head>
+<body>
+<div id="alb"></div>
+<div id="lvb"></div>
+<header><div class="W hd"><img id="lg" alt="logo"><div class="sp"></div><a class="ic ig" id="hi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a><a class="ic fb" id="hf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M13.5 21v-8h2.7l.5-3.2h-3.2V7.7c0-.9.4-1.6 1.7-1.6h1.6V3.3S15.1 3 13.8 3C11.3 3 9.7 4.5 9.7 7.2v2.6H7v3.2h2.7v8z"/></svg></a><button class="cz" id="cz">⚙ Customize</button></div>
+<div class="W cats" id="cats"></div></header>
+<div class="W"><section id="hero"></section><div class="grid" id="grid"></div></div>
+<div class="W" id="fol"></div>
+<footer><img id="fl" alt=""><nav><a href="#">Home</a><a id="fa">Admin Customize</a></nav><p id="ft"></p></footer>
+<div class="m" id="pm"><div class="mb"><div id="pb"></div><div class="t" id="pt"></div></div></div><div class="x" id="px">×</div>
+<div class="m" id="am"><div class="mb ad" id="ab"></div></div><div class="x" id="ax">×</div>
+
+<script>
+const DEF={site:{name:"gogorra NEWS",tagline:"Fast, bold, ground-level news reels delivered every day.",logo:"logo.png",logoRound:"logo-round.png",instagram:"",facebook:"",alertLabel:"Breaking News Alert",alertText:"24/7 Social-first digital news",cardLabel:"Breaking News Alert",tickerLabel:"Live Updates",tickerText:"",followBadge:"Join our community",followTitle:"Follow {name} on Instagram & Facebook",followText:"Fast, bold, ground-level news reels delivered every day. Click any video above to play immediately or jump directly to our official social media pages.",footerText:"© 2026 gogorra NEWS. Hosted on GitHub Pages.",categories:["Breaking","Local","Politics","Viral"],theme:{red:"#cc0000",dark:"#0f0f10",bg:"#f2f2f5",font:"Oswald"},show:{alert:true,ticker:true,follow:true}},videos:[]};
+let data=JSON.parse(JSON.stringify(DEF)),cat="ALL",tab="posts",ed=null;
+const $=s=>document.getElementById(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const plat=u=>{u=(u||"").toLowerCase();return u.includes("instagram")?"i":u.includes("facebook")||u.includes("fb.")?"f":u.includes("youtu")?"y":"o"};
+async function load(){
+  try{const r=await fetch("videos.json?"+Date.now());if(r.ok){const j=await r.json(),s=j.site||{};data={site:{...DEF.site,...s,theme:{...DEF.site.theme,...s.theme},show:{...DEF.site.show,...s.show}},videos:j.videos||[]}}}catch(e){}
+  data.videos.forEach(v=>{if(v.url){const p=plat(v.url);if(v.type==="file"||p==="y"||p==="o")v.video=v.url;else if(p==="i")v.instagram=v.url;else v.facebook=v.url;delete v.url;delete v.type}if(!v.time&&v.date)v.time=v.date});
+  render();
+}
+function ago(t){if(!t)return"";const m=Math.max(1,Math.round((Date.now()-new Date(t))/6e4));if(m<60)return m+" mins ago";const h=Math.round(m/60);if(h<24)return h+(h>1?" hours":" hour")+" ago";const d=Math.round(h/24);return d<30?d+(d>1?" days":" day")+" ago":new Date(t).toLocaleDateString()}
+const sorted=()=>[...data.videos].sort((a,b)=>new Date(b.time||0)-new Date(a.time||0));
+function media(v){return v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy">`:(v.video&&plat(v.video)==="o"&&!/^http/.test(v.video)?`<video src="${esc(v.video)}#t=0.5" preload="metadata" muted playsinline></video>`:"")}
+function btns(v,k){return `<button class="b ${k?"r":"k"}" data-p="${esc(v.id)}">▶ Play video</button>${k?"":"<div class=sb>"}${v.instagram?`<a ${k?'class="b i"':""} href="${esc(v.instagram)}" target="_blank" rel="noopener">${k?"Watch on Instagram":"Instagram"} ↗</a>`:""}${v.facebook?`<a ${k?'class="b f"':""} href="${esc(v.facebook)}" target="_blank" rel="noopener">${k?"Watch on Facebook":"Facebook"} ↗</a>`:""}${k?"":"</div>"}`}
+function card(v){const s=data.site;return `<article class="card"><div class="ch"><div><div class="cl">${esc(s.cardLabel)}</div>${v.badge?`<span class="pl">${esc(v.badge)}</span>`:""}</div><img src="${esc(s.logoRound)}" alt=""></div><div class="md" data-p="${esc(v.id)}">${media(v)}<div class="pc"><i></i></div><h3>${esc(v.title)}</h3></div><div class="cf"><div class="r1"><span class="wm">${esc(s.name.replace(/\s*news$/i,""))}</span><span>${ago(v.time)}</span></div>${btns(v)}</div></article>`}
+function render(){
+  const s=data.site,t=s.theme,r=document.documentElement.style;
+  r.setProperty("--red",t.red);r.setProperty("--dark",t.dark);r.setProperty("--bg",t.bg);r.setProperty("--hf","'"+t.font+"'");
+  document.title=s.name;let fv=document.querySelector("link[rel=icon]");if(!fv){fv=document.createElement("link");fv.rel="icon";document.head.appendChild(fv)}fv.href=s.logoRound;
+  $("lg").src=s.logo;$("fl").src=s.logo;$("hi").href=s.instagram||"#";$("hf").href=s.facebook||"#";$("ft").textContent=s.footerText;
+  $("alb").innerHTML=s.show.alert?`<div class="al"><span class="p">${esc(s.alertLabel)}</span><span>${esc(s.alertText)}</span><span class="sp"></span><span>${s.instagram?`<a href="${esc(s.instagram)}" target="_blank">Instagram</a>`:""}${s.facebook?`<a href="${esc(s.facebook)}" target="_blank">Facebook</a>`:""}</span></div>`:"";
+  const vs=sorted(),tx=esc((s.tickerText.trim()?s.tickerText.trim().split("\n"):vs.slice(0,8).map(v=>v.title)).join("  ")||s.tagline);
+  $("lvb").innerHTML=s.show.ticker?`<div class="lv"><b>${esc(s.tickerLabel)}</b><div class="tk"><div id="tkr"><span>${tx}</span><span>${tx}</span></div></div></div>`:"";
+  $("cats").innerHTML=["ALL",...s.categories.map(c=>c.toUpperCase())].map(c=>`<button class="ct ${c===cat?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  $("cats").querySelectorAll(".ct").forEach(b=>b.onclick=()=>{cat=b.dataset.c;render()});
+  const pool=vs.filter(v=>cat==="ALL"||(v.category||"").toUpperCase()===cat),h=cat==="ALL"?(vs.find(v=>v.featured)||vs[0]):null;
+  $("hero").innerHTML=h?`<div class="hero" ${h.thumb?`style="background-image:linear-gradient(rgba(10,10,10,.82),rgba(10,10,10,.82)),url('${esc(h.thumb)}')"`:""}><div class="tg">${h.badge?`<span class="pl">${esc(h.badge)}</span>`:""}${h.category?`<span class="pl w">${esc(h.category)}</span>`:""}<small>${ago(h.time)}</small></div><h1>${esc(h.title)}</h1>${h.desc?`<p>${esc(h.desc)}</p>`:""}<div class="bt">${btns(h,1)}</div></div>`:"";
+  const rest=pool.filter(v=>v!==h);
+  $("grid").innerHTML=rest.map(card).join("")||(h?"":`<div class="empty">No reports yet. Tap Customize to add one.</div>`);
+  document.querySelectorAll("[data-p]").forEach(e=>e.onclick=()=>play(data.videos.find(v=>v.id===e.dataset.p)));
+  $("fol").innerHTML=s.show.follow?`<section class="fol"><img src="${esc(s.logoRound)}" alt=""><span class="pl">${esc(s.followBadge)}</span><h2>${esc(s.followTitle).replace("{name}",`<span class="rd">${esc(s.name)}</span>`)}</h2><p>${esc(s.followText)}</p>${s.instagram?`<a class="b i" href="${esc(s.instagram)}" target="_blank" rel="noopener">Open Instagram Page →</a>`:""}${s.facebook?`<a class="b f" href="${esc(s.facebook)}" target="_blank" rel="noopener">Open Facebook Page →</a>`:""}</section>`:"";
+}
+function play(v){
+  if(!v)return;const u=v.video||"";
+  if(!u||/instagram|facebook|fb\.watch/.test(u)){const x=u||v.instagram||v.facebook;if(x)window.open(x,"_blank","noopener");return}
+  const y=u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
+  $("pb").innerHTML=y?`<iframe src="https://www.youtube.com/embed/${y[1]}?autoplay=1" allow="autoplay;fullscreen" allowfullscreen></iframe>`:`<video src="${esc(u)}" controls autoplay playsinline></video>`;
+  $("pt").textContent=v.title;$("pm").classList.add("on");
+}
+const closeP=()=>{$("pb").innerHTML="";$("pm").classList.remove("on")};
+$("px").onclick=closeP;$("pm").onclick=e=>{if(e.target===$("pm"))closeP()};
+
+/* ===== CUSTOMIZE (saves to your GitHub repo) ===== */
+const cfg=()=>({repo:ls.get("g_repo"),branch:ls.get("g_branch")||"main",token:ls.get("g_token")});
+const u8b64=s=>{let r="";new TextEncoder().encode(s).forEach(x=>r+=String.fromCharCode(x));return btoa(r)};
+const fileB64=f=>new Promise((a,b)=>{const r=new FileReader();r.onload=()=>a(r.result.split(",")[1]);r.onerror=b;r.readAsDataURL(f)});
+const safe=n=>n.replace(/[^\w.\-]/g,"_");
+async function gh(path,method,body){
+  const c=cfg();if(!c.repo||!c.token)throw new Error("Open the GitHub tab and add your repo + token first.");
+  const r=await fetch(`https://api.github.com/repos/${c.repo}/contents/${path}`+(method==="GET"?`?ref=${c.branch}&t=${Date.now()}`:""),{method,headers:{Authorization:"Bearer "+c.token,Accept:"application/vnd.github+json"},body:body?JSON.stringify(body):undefined});
+  if(r.status===404&&method==="GET")return null;
+  if(!r.ok)throw new Error("GitHub error "+r.status+": "+((await r.json()).message||""));
+  return r.json();
+}
+async function putFile(p,b64,m){const ex=await gh(p,"GET");return gh(p,"PUT",{message:m,content:b64,branch:cfg().branch,...(ex?{sha:ex.sha}:{})})}
+async function saveData(m){await putFile("videos.json",u8b64(JSON.stringify(data,null,2)),m||"Update content");render()}
+const st=(m,bad)=>{const e=$("st");if(e){e.textContent=m;e.style.color=bad?"#d00":"#0a8a3a"}};
+const F=(id,l,v,t)=>`<label>${l}</label><input id="${id}" type="${t||"text"}" value="${esc(v)}">`;
+const TA=(id,l,v,n)=>`<label>${l}</label><textarea id="${id}" rows="${n||3}">${esc(v)}</textarea>`;
+const CK=(id,l,v)=>`<label class="ck"><input type="checkbox" id="${id}" ${v?"checked":""}> ${l}</label>`;
+const g=id=>$(id).value;
+
+function adminUI(){
+  const T={posts:"Posts",content:"Text & Links",design:"Design",connect:"GitHub"};
+  $("ab").innerHTML=`<div class="tabs">${Object.keys(T).map(k=>`<button class="ct ${k===tab?"on":""}" data-t="${k}">${T[k]}</button>`).join("")}</div><div id="tb"></div><div id="st"></div>`;
+  $("ab").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;ed=null;adminUI()});
+  ({posts:tPosts,content:tContent,design:tDesign,connect:tConnect})[tab]();
+}
+function tPosts(){
+  if(ed){
+    const v=ed==="new"?{}:data.videos.find(x=>x.id===ed),d=new Date(v.time||Date.now());
+    $("tb").innerHTML=`<h4>${ed==="new"?"New post":"Edit post"}</h4>${F("p_title","Headline",v.title)}${TA("p_desc","Description (shown on the big featured card)",v.desc)}
+    <label>Category</label><input id="p_cat" list="cl" value="${esc(v.category)}"><datalist id="cl">${data.site.categories.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
+    ${F("p_badge","Badge label (e.g. BREAKING NEWS, EXCLUSIVE REPORT)",v.badge)}
+    <label>Upload video file (keep under ~50 MB)</label><input type="file" id="p_file" accept="video/*">
+    ${F("p_vid","...or video link (YouTube or direct .mp4 link). Current file/link:",v.video)}
+    ${F("p_ig","Instagram post/reel link",v.instagram)}${F("p_fb","Facebook post/video link",v.facebook)}
+    <label>Thumbnail image (optional)</label><input type="file" id="p_th" accept="image/*">
+    ${F("p_time","Published time",new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16),"datetime-local")}
+    ${CK("p_ft","Show as the big featured story",v.featured)}
+    <button class="b r" id="p_save">Publish</button> <button class="b g" id="p_cancel">Cancel</button>`;
+    $("p_save").onclick=savePost;$("p_cancel").onclick=()=>{ed=null;adminUI()};return;
+  }
+  $("tb").innerHTML=`<button class="b r" id="p_new">+ Add new post</button><div style="margin-top:12px">${sorted().map(v=>`<div class="rw"><span>${v.featured?"★ ":""}${esc(v.title)}</span><button class="b g" data-e="${esc(v.id)}">Edit</button><button class="b r" data-d="${esc(v.id)}">Delete</button></div>`).join("")||'<p class="hint">No posts yet.</p>'}</div>`;
+  $("p_new").onclick=()=>{ed="new";adminUI()};
+  $("tb").querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{ed=b.dataset.e;adminUI()});
+  $("tb").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>delPost(b.dataset.d));
+}
+async function savePost(){
+  try{
+    const t=g("p_title").trim();if(!t)return st("Enter a headline.",1);
+    const id=ed==="new"?"v"+Date.now():ed,old=data.videos.find(x=>x.id===id)||{};
+    const v={...old,id,title:t,desc:g("p_desc"),category:g("p_cat").trim(),badge:g("p_badge").trim(),video:g("p_vid").trim(),instagram:g("p_ig").trim(),facebook:g("p_fb").trim(),time:g("p_time")?new Date(g("p_time")).toISOString():new Date().toISOString(),featured:$("p_ft").checked};
+    const f=$("p_file").files[0],th=$("p_th").files[0];
+    if(f){st("Uploading video... please wait");v.video="videos/"+id+"-"+safe(f.name);await putFile(v.video,await fileB64(f),"Upload video: "+t)}
+    if(th){st("Uploading thumbnail...");v.thumb="thumbs/"+id+"-"+safe(th.name);await putFile(v.thumb,await fileB64(th),"Thumbnail: "+t)}
+    if(v.featured)data.videos.forEach(x=>x.featured=false);
+    const i=data.videos.findIndex(x=>x.id===id);i<0?data.videos.unshift(v):data.videos[i]=v;
+    st("Saving...");await saveData("Post: "+t);ed=null;adminUI();st("Published! Live in about a minute.");
+  }catch(e){st(e.message,1)}
+}
+async function delPost(id){
+  const v=data.videos.find(x=>x.id===id);if(!confirm('Delete "'+v.title+'"?'))return;
+  try{
+    st("Deleting...");
+    for(const p of [v.video,v.thumb]){if(p&&!/^https?:/.test(p)){const ex=await gh(p,"GET");if(ex)await gh(p,"DELETE",{message:"Delete "+p,sha:ex.sha,branch:cfg().branch})}}
+    data.videos=data.videos.filter(x=>x.id!==id);await saveData("Delete: "+v.title);adminUI();st("Deleted.");
+  }catch(e){st(e.message,1)}
+}
+function tContent(){
+  const s=data.site;
+  $("tb").innerHTML=`<h4>Channel</h4>${F("s_name","Channel name",s.name)}${TA("s_tag","Tagline",s.tagline,2)}
+  <label>Header logo (wide) - upload to replace</label><input type="file" id="s_lg" accept="image/*"><label>Round logo (cards, follow section, favicon) - upload to replace</label><input type="file" id="s_lr" accept="image/*">
+  <h4>Social pages</h4>${F("s_ig","Instagram page URL",s.instagram)}${F("s_fb","Facebook page URL",s.facebook)}
+  <h4>Top bars</h4>${F("s_al","Red alert label",s.alertLabel)}${F("s_at","Red alert text",s.alertText)}${F("s_tl","Ticker label",s.tickerLabel)}${TA("s_tt","Ticker headlines, one per line (leave empty to use latest post titles)",s.tickerText)}${F("s_cl","Label on every video card header",s.cardLabel)}
+  <h4>Categories</h4>${TA("s_cats","One per line",s.categories.join("\n"),5)}
+  <h4>Follow section & footer</h4>${F("s_fbd","Badge",s.followBadge)}${F("s_ftl","Title (use {name} for channel name)",s.followTitle)}${TA("s_ftx","Text",s.followText)}${F("s_foot","Footer text",s.footerText)}
+  <button class="b r" id="s_save">Save</button>`;
+  $("s_save").onclick=()=>saveSite(async()=>{
+    for(const [id,key] of [["s_lg","logo"],["s_lr","logoRound"]]){const f=$(id).files[0];if(f){st("Uploading logo...");const p="logo-"+Date.now()+"-"+safe(f.name);await putFile(p,await fileB64(f),"Logo");s[key]=p}}
+    Object.assign(s,{name:g("s_name")||"Gogorra News",tagline:g("s_tag"),instagram:g("s_ig").trim(),facebook:g("s_fb").trim(),alertLabel:g("s_al"),alertText:g("s_at"),tickerLabel:g("s_tl"),tickerText:g("s_tt"),cardLabel:g("s_cl"),categories:g("s_cats").split("\n").map(x=>x.trim()).filter(Boolean),followBadge:g("s_fbd"),followTitle:g("s_ftl"),followText:g("s_ftx"),footerText:g("s_foot")});
+  });
+}
+function tDesign(){
+  const s=data.site,t=s.theme;
+  $("tb").innerHTML=`<h4>Colors</h4><label>Main red</label><input type="color" id="d_red" value="${t.red}"><label>Dark panels (hero, follow section)</label><input type="color" id="d_dark" value="${t.dark}"><label>Page background</label><input type="color" id="d_bg" value="${t.bg}">
+  <label>Headline font</label><select id="d_font">${["Oswald","Anton","Inter"].map(f=>`<option ${f===t.font?"selected":""}>${f}</option>`).join("")}</select>
+  <h4>Show / hide sections</h4>${CK("d_al","Red alert bar",s.show.alert)}${CK("d_tk","Live updates ticker",s.show.ticker)}${CK("d_fo","Follow section",s.show.follow)}
+  <p class="hint">Changes preview instantly. Press Save to publish them.</p><button class="b r" id="d_save">Save</button>`;
+  const ap=()=>{Object.assign(t,{red:g("d_red"),dark:g("d_dark"),bg:g("d_bg"),font:g("d_font")});Object.assign(s.show,{alert:$("d_al").checked,ticker:$("d_tk").checked,follow:$("d_fo").checked});render()};
+  ["d_red","d_dark","d_bg","d_font","d_al","d_tk","d_fo"].forEach(i=>$(i).oninput=ap);
+  $("d_save").onclick=()=>saveSite(async()=>ap());
+}
+async function saveSite(fn){try{st("Saving...");await fn();await saveData("Update site");st("Saved! Live in about a minute.")}catch(e){st(e.message,1)}}
+function tConnect(){
+  const c=cfg();
+  $("tb").innerHTML=`<p class="hint">Your changes are saved straight into your GitHub repo. The token stays only in this browser.</p>${F("c_repo","GitHub repo (username/repo)",c.repo)}${F("c_br","Branch",c.branch)}${F("c_tok","Personal access token (Contents: read & write)",c.token,"password")}<button class="b r" id="c_save">Save connection</button>`;
+  $("c_save").onclick=()=>{ls.set("g_repo",g("c_repo").trim());ls.set("g_branch",g("c_br").trim()||"main");ls.set("g_token",g("c_tok").trim());st("Connection saved on this device.")};
+}
+function openAdmin(){tab=cfg().token?"posts":"connect";ed=null;adminUI();$("am").classList.add("on")}
+$("cz").onclick=$("fa").onclick=openAdmin;
+$("ax").onclick=()=>{$("am").classList.remove("on");render()};
+$("am").onclick=e=>{if(e.target===$("am")){$("am").classList.remove("on");render()}};
+load().then(()=>{if(location.hash==="#admin")openAdmin()});
+</script>
+</body>
+</html>

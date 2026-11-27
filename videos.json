@@ -1,0 +1,35 @@
+{
+  "site": {
+    "name": "gogorra NEWS",
+    "instagram": "",
+    "facebook": ""
+  },
+  "videos": [
+    {
+      "id": "v1",
+      "title": "Sample report: replace this with your first story",
+      "desc": "This is a sample post. Open Customize, edit or delete it, then add your own videos.",
+      "category": "Local",
+      "badge": "Breaking News",
+      "video": "",
+      "instagram": "",
+      "facebook": "",
+      "thumb": "",
+      "time": "2026-11-27T05:23:35.000Z",
+      "featured": true
+    },
+    {
+      "id": "v2",
+      "title": "Sample report two - edit me from Customize",
+      "desc": "",
+      "category": "Viral",
+      "badge": "Exclusive Report",
+      "video": "",
+      "instagram": "",
+      "facebook": "",
+      "thumb": "",
+      "time": "2026-11-27T02:48:35.000Z",
+      "featured": false
+    }
+  ]
+}
